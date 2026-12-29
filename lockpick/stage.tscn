@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cqx3v8tjtgdvb"]
+
+[ext_resource type="Script" uid="uid://b86vtdqnxjgsa" path="res://dial.gd" id="1_6eo5e"]
+[ext_resource type="Script" uid="uid://cpawh28bp8ld1" path="res://coin.gd" id="2_aees8"]
+[ext_resource type="Script" uid="uid://3u2g3etdd35m" path="res://needle.gd" id="2_rnkuw"]
+
+[node name="Stage" type="Node2D" unique_id=1909382040]
+
+[node name="Dial" type="Node2D" parent="." unique_id=515607188]
+script = ExtResource("1_6eo5e")
+
+[node name="DialArtwork" type="Sprite2D" parent="Dial" unique_id=1652263112]
+
+[node name="TickMarks" type="Node2D" parent="Dial" unique_id=338725995]
+
+[node name="Needle" type="Node2D" parent="Dial" unique_id=902964981]
+script = ExtResource("2_rnkuw")
+
+[node name="NeedleArtwork" type="Sprite2D" parent="Dial/Needle" unique_id=928041464]
+
+[node name="Coin" type="Node2D" parent="." unique_id=1406465261]
+script = ExtResource("2_aees8")
+
+[node name="CoinArtwork" type="Sprite2D" parent="Coin" unique_id=399093905]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=770531353]
+
+[connection signal="rotation_changed" from="Dial/Needle" to="Coin" method="_on_needle_rotation_changed"]
+[connection signal="hit" from="Coin" to="Dial/Needle" method="_on_coin_hit"]
